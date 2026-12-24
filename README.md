@@ -4,6 +4,9 @@
 
 # Exact Set Cover Benchmark (Python)
 
+Entry for the make.fun bounty
+[Exact Set Cover Benchmark (Python)](https://make.fun/bounty/u-luna-dev-exact-set-cover-benchmark-python-1efc1918).
+
 Exact minimum set cover for a batch of instances, as fast as possible.
 
 `main.py` reads the single `/input/<id>.in` file (the directory can be

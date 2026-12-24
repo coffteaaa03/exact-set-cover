@@ -23,6 +23,13 @@ Method, per instance, with subsets as Python int bitmasks:
     k below the greedy bound is feasible, the greedy bound is optimum.
 No approximation is ever returned: the search only prunes states that
 provably cannot be covered within the remaining subsets.
+
+Edge cases follow the contract literally: empty subsets are ignored,
+duplicate subsets collapse, a universe of one element needs one subset
+containing it (or -1), and an element in no subset makes the whole
+instance -1 before any search starts.  The solver is deterministic:
+every ordering above is a function of the input alone, with mask value
+breaking ties, so repeated runs write byte-identical output.
 """
 
 import os
@@ -113,7 +120,10 @@ def solve_instance(universe_size, subsets):
     )
     not_conflict = tuple(not_conflict)
 
-    # Greedy upper bound.
+    # Greedy upper bound: repeatedly take the subset covering the most
+    # still-uncovered elements (first such subset on ties, which the
+    # descending-size order makes the largest).  This is only a bound;
+    # the decision search below proves the exact minimum.
     uncovered = full
     upper = 0
     while uncovered:
